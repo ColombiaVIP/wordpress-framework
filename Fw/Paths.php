@@ -139,6 +139,12 @@ class Paths
             $pluginPath = str_replace($pluginsPath, '', $pluginPath);
             $pluginPath = explode(DIRECTORY_SEPARATOR, $pluginPath);
 
+            # Si la ruta pasa por una carpeta 'app' (p. ej. plugin/subcarpeta/app), se usa esa.
+            $appKey = array_search('app', $pluginPath, true);
+            if ( $appKey !== false && $appKey > 0 ) {
+                return self::buildPath(WP_PLUGIN_DIR, ...array_slice($pluginPath, 0, $appKey + 1));
+            }
+
             return self::buildPath(WP_PLUGIN_DIR, $pluginPath[0], 'app');
         }
 
@@ -160,6 +166,11 @@ class Paths
         if ( $pluginPath ) {
             $pluginPath = str_replace($pluginsPath, '', $pluginPath);
             $pluginPath = explode(DIRECTORY_SEPARATOR, $pluginPath);
+
+            $appKey = array_search('app', $pluginPath, true);
+            if ( $appKey !== false && $appKey > 0 ) {
+                return plugins_url(implode('/', array_slice($pluginPath, 0, $appKey + 1)));
+            }
 
             return plugins_url($pluginPath[0] . '/app');
         }

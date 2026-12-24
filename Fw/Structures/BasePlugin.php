@@ -25,6 +25,12 @@ class BasePlugin
         # Se sanitizan los datos.
         $data = self::sanitizeTextOfArray($data);
         $data['slug'] = strToSlug($data['pluginName']);
+        # El slug es el nombre de la carpeta dentro de WP_PLUGIN_DIR: solo [a-z0-9-],
+        # sin '/', '\', '.' ni '..', para no escribir fuera de WP_PLUGIN_DIR.
+        $data['slug'] = trim( (string) preg_replace( '/[^a-z0-9-]+/', '-', strtolower( $data['slug'] ) ), '-' );
+        if ( $data['slug'] === '' ) {
+            return false;
+        }
 
         $data['pluginPath'] = Paths::buildPath(WP_PLUGIN_DIR, $data['slug']);
         # Se valida que no existe el plugin

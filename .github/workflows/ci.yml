@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.3', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: composer validate
+        run: composer validate --strict --no-check-publish
+
+      - name: composer install
+        run: composer install --no-interaction --prefer-dist
+
+      - name: composer audit
+        run: composer audit
+
+      - name: php -l
+        run: |
+          set -e
+          for f in $(git ls-files '*.php'); do
+            php -l "$f" > /dev/null
+          done
+
+      - name: phpunit
+        run: vendor/bin/phpunit

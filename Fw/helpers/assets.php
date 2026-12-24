@@ -46,7 +46,7 @@ if (!function_exists('assetPath')) {
         if ( file_exists($assetPath = Paths::buildPath($pluginPath, 'assets', $asset)) ) {
             return $assetPath;
         } else if (WP_DEBUG) {
-            echo "<strong>Details:</strong> $asset asset does not exist. <br>";
+            echo "<strong>Details:</strong> " . esc_html( $asset ) . " asset does not exist. <br>";
         }
 
         return null;
@@ -66,7 +66,7 @@ if (!function_exists('assetUrl')) {
         if ( file_exists($assetPath = Paths::buildPath($pluginPath, 'assets', $asset)) ) {
             return Paths::findPluginUrl($assetPath) . "/assets/$asset";
         } else if (WP_DEBUG) {
-            echo "<strong>Details:</strong> $asset asset does not exist. <br>";
+            echo "<strong>Details:</strong> " . esc_html( $asset ) . " asset does not exist. <br>";
         }
 
         return null;

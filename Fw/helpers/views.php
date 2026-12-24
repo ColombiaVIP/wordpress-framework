@@ -65,6 +65,7 @@ if (!function_exists('getPart')) {
         };
 
     }
+    if (!function_exists('getHeader')) {
     function getHeader()
     {
 
@@ -88,6 +89,9 @@ if (!function_exists('getPart')) {
         <?php
 
     }
+    } // getHeader
+
+    if (!function_exists('getFooter')) {
     function getFooter()
     {
 
@@ -102,4 +106,5 @@ if (!function_exists('getPart')) {
         <?php
 
     }
+    } // getFooter
 }

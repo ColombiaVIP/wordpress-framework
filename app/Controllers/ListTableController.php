@@ -99,6 +99,9 @@ class ListTableController extends \WP_List_Table{
     }
 
     public function get_columns($items=[]){
+        if ( ! is_array( $items ) || ! isset( $items[0] ) || ! is_array( $items[0] ) ) {
+            return [];
+        }
         $columns = array_keys($items[0]);
         $columnsName = array_map(function($column){
             return ucfirst($column);

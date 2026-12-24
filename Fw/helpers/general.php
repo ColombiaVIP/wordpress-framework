@@ -98,7 +98,7 @@ if ( ! function_exists('printPre') ) :
  * @return string
  **/
 function printPre($input, $return = false):?string  {
-    $pre="<pre>".print_r( $input,true)."</pre>";
+    $pre="<pre>".esc_html( print_r( $input,true ) )."</pre>";
     if ($return) {
         return $pre;
     }
